@@ -1,0 +1,3067 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Football Journey</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0
+}
+
+:root{
+    --bg1:#06152a;
+    --bg2:#020711;
+    --panel:rgba(7,25,46,.88);
+    --line:rgba(70,160,255,.28);
+    --blue:#1683d8;
+    --blue2:#1261a0;
+    --text:#fff;
+    --muted:#8fa9c3;
+}
+
+html,body{
+    min-height:100%;
+}
+
+body{
+    min-height:100vh;
+    font-family:Arial,sans-serif;
+    color:var(--text);
+    overflow-x:hidden;
+
+    background:
+        radial-gradient(circle at 15% 5%,rgba(22,131,216,.30),transparent 28%),
+        radial-gradient(circle at 85% 15%,rgba(18,97,160,.25),transparent 30%),
+        radial-gradient(circle at 50% 90%,rgba(25,80,130,.18),transparent 35%),
+        linear-gradient(135deg,#071b33 0%,#030b18 48%,#020610 100%);
+}
+
+/* декоративный свет */
+body:before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    background:
+        linear-gradient(115deg,transparent 20%,rgba(70,160,255,.035) 50%,transparent 80%);
+    z-index:-1;
+}
+
+.hidden{
+    display:none!important;
+}
+
+.screen{
+    min-height:100vh;
+    padding:22px;
+}
+
+button{
+    border:1px solid rgba(70,160,255,.5);
+    border-radius:14px;
+    background:rgba(15,45,80,.92);
+    color:white;
+    padding:15px;
+    font-size:15px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.2s;
+}
+
+button:hover{
+    transform:translateY(-2px);
+    background:#19598d;
+    box-shadow:0 8px 25px rgba(0,0,0,.25);
+}
+
+.center{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.box{
+    width:100%;
+    max-width:650px;
+    margin:6vh auto;
+}
+
+.back{
+    margin-bottom:25px;
+    padding:10px 18px;
+}
+
+h1{
+    font-size:42px;
+    letter-spacing:4px;
+    text-shadow:0 0 25px #1683d8;
+}
+
+h2{
+    font-size:32px;
+    margin-bottom:8px;
+}
+
+.description{
+    color:#91aeca;
+    margin-bottom:25px;
+}
+
+input{
+    width:100%;
+    padding:16px;
+    background:#07182b;
+    border:1px solid #315d83;
+    border-radius:12px;
+    color:white;
+    font-size:16px;
+    outline:none;
+    margin-bottom:20px;
+}
+
+input:focus{
+    border-color:#1683d8;
+    box-shadow:0 0 15px rgba(22,131,216,.2);
+}
+
+label{
+    display:block;
+    color:#bcd2e8;
+    margin-bottom:8px;
+}
+
+.info{
+    background:rgba(7,25,46,.9);
+    border:1px solid rgba(70,160,255,.3);
+    border-radius:16px;
+    padding:16px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    margin-bottom:18px;
+}
+
+.info div{
+    background:rgba(255,255,255,.035);
+    border-radius:10px;
+    padding:12px;
+}
+
+.info span{
+    display:block;
+    color:#7894ae;
+    font-size:12px;
+    margin-bottom:5px;
+}
+
+/* =========================
+   ГЛАВНОЕ МЕНЮ
+========================= */
+
+#mainMenu{
+    position:relative;
+    text-align:center;
+    overflow:hidden;
+}
+
+.menu{
+    width:100%;
+    max-width:620px;
+    position:relative;
+    z-index:2;
+}
+
+.ball{
+    width:125px;
+    height:125px;
+    margin:0 auto 22px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:75px;
+    background:rgba(8,35,65,.55);
+    border:1px solid rgba(70,160,255,.25);
+    box-shadow:
+        0 0 35px rgba(22,131,216,.2),
+        inset 0 0 30px rgba(22,131,216,.08);
+    animation:float 2.5s infinite ease-in-out;
+}
+
+.menu h1{
+    line-height:1.1;
+}
+
+.subtitle{
+    color:#9bb7d4;
+    margin:16px 0 42px;
+    letter-spacing:5px;
+    font-size:12px;
+}
+
+.main-buttons{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+.main-buttons button{
+    min-height:68px;
+    background:linear-gradient(135deg,#14466e,#071b34);
+    border:1px solid rgba(70,160,255,.35);
+}
+
+.main-buttons button:first-child{
+    grid-column:span 2;
+    background:linear-gradient(135deg,#1261a0,#1683d8);
+    box-shadow:0 8px 30px rgba(18,97,160,.25);
+}
+
+.version{
+    color:#62758c;
+    font-size:12px;
+    margin-top:35px;
+}
+
+/* =========================
+   СОХРАНЕНИЯ
+========================= */
+
+.save-slot{
+    background:rgba(7,25,46,.9);
+    border:1px solid rgba(70,160,255,.3);
+    border-radius:18px;
+    padding:18px;
+    margin-bottom:13px;
+    transition:.2s;
+}
+
+.save-slot:hover{
+    border-color:rgba(70,160,255,.65);
+    transform:translateY(-2px);
+}
+
+.save-slot-title{
+    font-size:19px;
+    font-weight:bold;
+    margin-bottom:8px;
+}
+
+.save-slot-info{
+    color:#8ca8c2;
+    margin-bottom:13px;
+    line-height:1.65;
+}
+
+.save-slot-buttons{
+    display:flex;
+    gap:10px;
+}
+
+.save-slot-buttons button{
+    flex:1;
+}
+
+.delete-save{
+    background:#7d2020;
+    border-color:#b83b3b;
+}
+
+/* =========================
+   КЛУБЫ
+========================= */
+
+.club-list{
+    display:flex;
+    flex-direction:column;
+    gap:13px;
+}
+
+.club{
+    background:rgba(7,25,46,.9);
+    border:1px solid rgba(70,160,255,.3);
+    border-radius:18px;
+    padding:18px;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.club:hover{
+    border-color:#2f9cff;
+    transform:translateY(-3px);
+    box-shadow:0 10px 25px rgba(0,0,0,.2);
+}
+
+.club.selected{
+    border-color:#2f9cff;
+    box-shadow:0 0 25px rgba(47,156,255,.35);
+    background:rgba(10,39,70,.95);
+}
+
+.club-top{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.club-logo,
+.big-logo{
+    width:55px;
+    height:55px;
+    border-radius:50%;
+    background:#123d69;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:28px;
+    flex-shrink:0;
+    border:1px solid rgba(255,255,255,.1);
+}
+
+.club-name{
+    font-size:20px;
+    font-weight:bold;
+}
+
+.club-country{
+    color:#7894ae;
+    margin-top:4px;
+    font-size:13px;
+}
+
+.club-info{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:8px;
+    margin-top:15px;
+}
+
+.stat{
+    text-align:center;
+    padding:10px;
+    background:rgba(255,255,255,.04);
+    border-radius:9px;
+}
+
+.stat small{
+    display:block;
+    color:#7894ae;
+    margin-bottom:4px;
+}
+
+/* =========================
+   ЛОББИ
+========================= */
+
+.career-home{
+    max-width:1100px;
+    margin:auto;
+}
+
+.header{
+    background:rgba(7,25,46,.88);
+    border:1px solid rgba(70,160,255,.32);
+    border-radius:22px;
+    padding:23px;
+    margin-bottom:16px;
+    box-shadow:0 12px 35px rgba(0,0,0,.25);
+}
+
+.header-top{
+    display:flex;
+    align-items:center;
+    gap:17px;
+}
+
+.big-logo{
+    width:86px;
+    height:86px;
+    font-size:44px;
+    background:linear-gradient(145deg,#123d69,#071b34);
+    box-shadow:0 0 25px rgba(22,131,216,.18);
+}
+
+.club-title{
+    font-size:30px;
+    font-weight:bold;
+}
+
+.coach{
+    color:#8ca8c2;
+    margin-top:7px;
+}
+
+.club-meta{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-top:10px;
+}
+
+.meta-badge{
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(70,160,255,.15);
+    border-radius:20px;
+    padding:6px 10px;
+    color:#9fc4e4;
+    font-size:12px;
+}
+
+.header-stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
+    margin-top:20px;
+}
+
+.header-stat{
+    text-align:center;
+    background:rgba(255,255,255,.04);
+    border-radius:13px;
+    padding:15px;
+}
+
+.header-stat span{
+    display:block;
+    color:#7894ae;
+    font-size:11px;
+    margin-bottom:6px;
+}
+
+.header-stat strong{
+    font-size:21px;
+}
+
+.lobby-grid{
+    display:grid;
+    grid-template-columns:1.45fr .75fr;
+    gap:16px;
+}
+
+.next-match,
+.news,
+.objective-card,
+.form-card,
+.quick-card{
+    background:rgba(7,25,46,.9);
+    border:1px solid rgba(70,160,255,.3);
+}
+
+.next-match{
+    border-radius:20px;
+    padding:21px;
+    margin-bottom:16px;
+}
+
+.match{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    text-align:center;
+}
+
+.team{
+    flex:1;
+    font-weight:bold;
+    font-size:18px;
+}
+
+.team-side{
+    display:flex;
+    flex-direction:column;
+    gap:7px;
+}
+
+.team-icon{
+    font-size:38px;
+}
+
+.vs{
+    padding:0 18px;
+    color:#6e8aa4;
+    font-weight:bold;
+    font-size:13px;
+}
+
+.play{
+    width:100%;
+    margin-top:19px;
+    background:linear-gradient(135deg,#1261a0,#1683d8);
+    border:none;
+    box-shadow:0 7px 22px rgba(18,97,160,.2);
+}
+
+.secondary-play{
+    margin-top:9px;
+    background:linear-gradient(135deg,#174d78,#09233d);
+}
+
+.career-menu{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+}
+
+.menu-card{
+    min-height:112px;
+    border-radius:16px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    gap:8px;
+    cursor:pointer;
+    transition:.2s;
+    background:rgba(7,25,46,.9);
+    border:1px solid rgba(70,160,255,.3);
+}
+
+.menu-card:hover{
+    transform:translateY(-4px);
+    border-color:#2f9cff;
+    box-shadow:0 10px 25px rgba(0,0,0,.2);
+}
+
+.menu-icon{
+    font-size:30px;
+}
+
+.menu-text{
+    font-size:12px;
+    font-weight:bold;
+}
+
+.news{
+    margin-top:16px;
+    border-radius:20px;
+    padding:19px;
+}
+
+.news-item{
+    padding:12px 0;
+    border-bottom:1px solid rgba(255,255,255,.07);
+}
+
+.news-item:last-child{
+    border-bottom:none;
+}
+
+.side-column{
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+}
+
+.objective-card,
+.form-card,
+.quick-card{
+    border-radius:20px;
+    padding:19px;
+}
+
+.card-title{
+    color:#91aeca;
+    font-size:12px;
+    margin-bottom:13px;
+    letter-spacing:1px;
+}
+
+.objective-main{
+    font-size:22px;
+    font-weight:bold;
+}
+
+.objective-sub{
+    color:#7894ae;
+    margin-top:7px;
+    font-size:13px;
+}
+
+.form-list{
+    display:flex;
+    gap:8px;
+}
+
+.form-result{
+    width:38px;
+    height:38px;
+    border-radius:9px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+    background:rgba(255,255,255,.06);
+}
+
+.form-result.win{background:#145c39}
+.form-result.draw{background:#66541b}
+.form-result.loss{background:#652525}
+
+.quick-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    padding:10px 0;
+    border-bottom:1px solid rgba(255,255,255,.06);
+}
+
+.quick-row:last-child{
+    border-bottom:none;
+}
+
+.quick-row span{
+    color:#7894ae;
+    font-size:13px;
+}
+
+/* =========================
+   КОНЕЦ СЕЗОНА
+========================= */
+
+#seasonEndScreen{
+    background:
+        radial-gradient(circle at 50% 10%,rgba(30,130,255,.22),transparent 40%),
+        radial-gradient(circle at 50% 80%,rgba(18,97,160,.12),transparent 45%);
+}
+
+.season-end{
+    max-width:700px;
+    margin:6vh auto;
+    text-align:center;
+}
+
+.trophy{
+    font-size:82px;
+    margin-bottom:15px;
+    animation:float 2s infinite ease-in-out;
+}
+
+.season-title{
+    font-size:39px;
+    margin-bottom:10px;
+    text-shadow:0 0 25px #1683d8;
+}
+
+.season-subtitle{
+    color:#91aeca;
+    margin-bottom:25px;
+}
+
+.season-result{
+    background:rgba(7,25,46,.95);
+    border:1px solid rgba(70,160,255,.35);
+    border-radius:19px;
+    padding:20px;
+    margin-bottom:20px;
+}
+
+.season-result div{
+    display:flex;
+    justify-content:space-between;
+    padding:12px 0;
+    border-bottom:1px solid rgba(255,255,255,.06);
+}
+
+.season-result div:last-child{
+    border-bottom:none;
+}
+
+.season-buttons{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.stay-button{
+    background:linear-gradient(135deg,#1261a0,#1683d8);
+}
+
+.new-club-button{
+    background:linear-gradient(135deg,#174d78,#09233d);
+}
+
+/* =========================
+   СОСТАВ
+========================= */
+
+.squad{
+    max-width:900px;
+    margin:auto;
+}
+
+.squad-title{
+    font-size:30px;
+}
+
+.squad-subtitle{
+    color:#7894ae;
+    margin-top:5px;
+}
+
+.football-pitch{
+    position:relative;
+    width:100%;
+    max-width:700px;
+    height:520px;
+    margin:25px auto;
+    border-radius:18px;
+    overflow:hidden;
+    background:repeating-linear-gradient(
+        90deg,
+        #168044 0,#168044 45px,
+        #14763e 45px,#14763e 90px
+    );
+    border:4px solid white;
+    box-shadow:0 15px 35px rgba(0,0,0,.3);
+}
+
+.center-line{
+    position:absolute;
+    left:0;
+    right:0;
+    top:50%;
+    height:2px;
+    background:white;
+}
+
+.center-circle{
+    position:absolute;
+    width:105px;
+    height:105px;
+    border:2px solid white;
+    border-radius:50%;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+}
+
+.penalty-area{
+    position:absolute;
+    width:230px;
+    height:90px;
+    left:50%;
+    transform:translateX(-50%);
+    border:2px solid white;
+}
+
+.top-area{top:0}
+.bottom-area{bottom:0}
+
+.goal-area{
+    position:absolute;
+    width:100px;
+    height:40px;
+    left:50%;
+    transform:translateX(-50%);
+    border:2px solid white;
+}
+
+.top-goal{top:0}
+.bottom-goal{bottom:0}
+
+.field-player{
+    position:absolute;
+    width:65px;
+    height:65px;
+    border-radius:50%;
+    background:rgba(5,30,60,.96);
+    border:3px solid white;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    font-size:22px;
+    cursor:pointer;
+    transform:translate(-50%,-50%);
+    z-index:5;
+}
+
+.field-player.selected-field{
+    border-color:#00c8ff;
+    box-shadow:0 0 25px #00c8ff;
+}
+
+.field-player span{
+    font-size:9px;
+    font-weight:bold;
+    max-width:60px;
+    overflow:hidden;
+    white-space:nowrap;
+    text-overflow:ellipsis;
+}
+
+.field-player small{
+    font-size:9px;
+    color:#8ed7ff;
+}
+
+.goalkeeper{left:50%;top:90%}
+.d1{left:15%;top:72%}
+.d2{left:38%;top:78%}
+.d3{left:62%;top:78%}
+.d4{left:85%;top:72%}
+.m1{left:30%;top:58%}
+.m2{left:70%;top:58%}
+.cam{left:50%;top:43%}
+.s1{left:38%;top:23%}
+.s2{left:62%;top:23%}
+
+.section{
+    margin-top:25px;
+}
+
+.section-title{
+    font-size:18px;
+    margin-bottom:12px;
+}
+
+.players{
+    display:flex;
+    flex-direction:column;
+    gap:9px;
+}
+
+.player{
+    display:grid;
+    grid-template-columns:45px 1fr 70px 90px;
+    align-items:center;
+    gap:10px;
+    background:rgba(7,25,46,.92);
+    border:1px solid rgba(70,160,255,.18);
+    border-radius:13px;
+    padding:11px;
+    cursor:pointer;
+}
+
+.player-number{
+    width:38px;
+    height:38px;
+    background:#123d69;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-weight:bold;
+}
+
+.player-name{
+    font-weight:bold;
+}
+
+.player-position{
+    color:#7894ae;
+    font-size:13px;
+}
+
+.player-rating{
+    text-align:center;
+    font-size:20px;
+    font-weight:bold;
+    color:#7dd3fc;
+}
+
+.player-value{
+    text-align:right;
+    color:#80b9e8;
+    font-size:13px;
+}
+
+.swap-hint{
+    margin:15px 0;
+    padding:12px;
+    border-radius:12px;
+    text-align:center;
+    background:rgba(20,70,110,.7);
+    color:#9ddcff;
+}
+
+/* =========================
+   МОБИЛЬНАЯ ВЕРСИЯ
+========================= */
+
+@media(max-width:800px){
+
+    .lobby-grid{
+        grid-template-columns:1fr;
+    }
+
+    .header-stats{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:600px){
+
+    .screen{
+        padding:15px;
+    }
+
+    .main-buttons{
+        grid-template-columns:1fr;
+    }
+
+    .main-buttons button:first-child{
+        grid-column:auto;
+    }
+
+    h1{
+        font-size:29px;
+        letter-spacing:2px;
+    }
+
+    .ball{
+        width:105px;
+        height:105px;
+        font-size:62px;
+    }
+
+    .career-menu{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .football-pitch{
+        height:450px;
+    }
+
+    .field-player{
+        width:55px;
+        height:55px;
+        font-size:18px;
+    }
+
+    .player{
+        grid-template-columns:40px 1fr 55px;
+    }
+
+    .player-value{
+        display:none;
+    }
+
+    .season-title{
+        font-size:30px;
+    }
+
+    .club-title{
+        font-size:23px;
+    }
+
+    .big-logo{
+        width:65px;
+        height:65px;
+    }
+
+    .team{
+        font-size:15px;
+    }
+
+    .team-icon{
+        font-size:30px;
+    }
+}
+
+@keyframes float{
+    0%,100%{
+        transform:translateY(0)
+    }
+    50%{
+        transform:translateY(-10px)
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     ГЛАВНОЕ МЕНЮ
+========================= -->
+
+<div id="mainMenu" class="screen center">
+
+<div class="menu">
+
+<div class="ball">⚽</div>
+
+<h1>FOOTBALL JOURNEY</h1>
+
+<div class="subtitle">YOUR ROAD TO GLORY</div>
+
+<div class="main-buttons">
+
+<button onclick="openSaveSlots()">
+🏆 КАРЬЕРА
+</button>
+
+<button onclick="settings()">
+⚙️ НАСТРОЙКИ
+</button>
+
+</div>
+
+<div class="version">
+FOOTBALL JOURNEY • V2.0
+</div>
+
+</div>
+</div>
+
+
+<!-- =========================
+     СОХРАНЕНИЯ
+========================= -->
+
+<div id="saveSlotsScreen" class="screen hidden">
+
+<div class="box">
+
+<button class="back" onclick="backToMenu()">← НАЗАД</button>
+
+<h2>💾 Сохранения</h2>
+
+<p class="description">
+Выбери карьеру для продолжения или создай новую.
+</p>
+
+<div id="saveSlots"></div>
+
+</div>
+</div>
+
+
+<!-- =========================
+     СОЗДАНИЕ КАРЬЕРЫ
+========================= -->
+
+<div id="careerScreen" class="screen hidden">
+
+<div class="box">
+
+<button class="back" onclick="backToSaveSlots()">← НАЗАД</button>
+
+<h2>🏆 Новая карьера</h2>
+
+<p class="description">
+Создай своего тренера.
+</p>
+
+<label>👔 Имя тренера</label>
+
+<input
+id="coachName"
+maxlength="20"
+placeholder="Введите имя тренера"
+>
+
+<div class="info">
+
+<div>
+<span>💰 Бюджет</span>
+<strong>€300K</strong>
+</div>
+
+<div>
+<span>⭐ Сложность</span>
+<strong>Высокая</strong>
+</div>
+
+</div>
+
+<button onclick="showClubs()" style="width:100%">
+ДАЛЕЕ →
+</button>
+
+</div>
+</div>
+
+
+<!-- =========================
+     ВЫБОР КЛУБА
+========================= -->
+
+<div id="clubScreen" class="screen hidden">
+
+<div class="box">
+
+<button class="back" onclick="backToCareer()">← НАЗАД</button>
+
+<h2>🏟️ Выбери клуб</h2>
+
+<p class="description">
+Выбери свой первый клуб.
+</p>
+
+<div class="club-list">
+
+<div class="club"
+onclick="selectClub(this,'Northbridge FC','🦅')">
+
+<div class="club-top">
+
+<div class="club-logo">🦅</div>
+
+<div>
+<div class="club-name">Northbridge FC</div>
+<div class="club-country">🏴 Англия</div>
+</div>
+
+</div>
+
+<div class="club-info">
+
+<div class="stat">
+<small>Сила</small>
+<strong>48</strong>
+</div>
+
+<div class="stat">
+<small>Стадион</small>
+<strong>3 200</strong>
+</div>
+
+<div class="stat">
+<small>Цель</small>
+<strong>Выжить</strong>
+</div>
+
+</div>
+</div>
+
+
+<div class="club"
+onclick="selectClub(this,'Real Costa','🌴')">
+
+<div class="club-top">
+
+<div class="club-logo">🌴</div>
+
+<div>
+<div class="club-name">Real Costa</div>
+<div class="club-country">🇪🇸 Испания</div>
+</div>
+
+</div>
+
+<div class="club-info">
+
+<div class="stat">
+<small>Сила</small>
+<strong>51</strong>
+</div>
+
+<div class="stat">
+<small>Стадион</small>
+<strong>4 100</strong>
+</div>
+
+<div class="stat">
+<small>Цель</small>
+<strong>Топ-10</strong>
+</div>
+
+</div>
+</div>
+
+
+<div class="club"
+onclick="selectClub(this,'SV Bergheim','🐺')">
+
+<div class="club-top">
+
+<div class="club-logo">🐺</div>
+
+<div>
+<div class="club-name">SV Bergheim</div>
+<div class="club-country">🇩🇪 Германия</div>
+</div>
+
+</div>
+
+<div class="club-info">
+
+<div class="stat">
+<small>Сила</small>
+<strong>45</strong>
+</div>
+
+<div class="stat">
+<small>Стадион</small>
+<strong>2 700</strong>
+</div>
+
+<div class="stat">
+<small>Цель</small>
+<strong>Молодёжь</strong>
+</div>
+
+</div>
+</div>
+
+</div>
+
+<button
+id="startButton"
+class="hidden"
+style="width:100%;margin-top:20px;background:#1261a0"
+onclick="startCareer()">
+🚀 НАЧАТЬ КАРЬЕРУ
+</button>
+
+</div>
+</div>
+
+
+<!-- =========================
+     ЛОББИ
+========================= -->
+
+<div id="careerHome" class="screen hidden">
+
+<div class="career-home">
+
+<div class="header">
+
+<div class="header-top">
+
+<div id="careerLogo" class="big-logo">🦅</div>
+
+<div>
+
+<div id="careerClub" class="club-title">
+Northbridge FC
+</div>
+
+<div class="coach">
+👔 Тренер:
+<span id="careerCoach">-</span>
+</div>
+
+<div class="club-meta">
+
+<div class="meta-badge">
+🏟️ <span id="stadiumName">Northbridge Arena</span>
+</div>
+
+<div class="meta-badge">
+🏴 <span id="countryName">Англия</span>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="header-stats">
+
+<div class="header-stat">
+<span>💰 БЮДЖЕТ</span>
+<strong id="careerBudget">€300K</strong>
+</div>
+
+<div class="header-stat">
+<span>⭐ ТРЕНЕР</span>
+<strong id="coachRating">65</strong>
+</div>
+
+<div class="header-stat">
+<span>📅 СЕЗОН</span>
+<strong id="careerSeason">1</strong>
+</div>
+
+<div class="header-stat">
+<span>🏆 ТРОФЕИ</span>
+<strong id="careerTrophies">0</strong>
+</div>
+
+</div>
+
+</div>
+
+
+<div class="lobby-grid">
+
+<div>
+
+<div class="next-match">
+
+<div class="description">
+⚽ СЛЕДУЮЩИЙ МАТЧ
+</div>
+
+<div class="match">
+
+<div class="team team-side">
+
+<div class="team-icon" id="homeLogo">🦅</div>
+
+<div id="homeTeam">Northbridge FC</div>
+
+</div>
+
+<div class="vs">VS</div>
+
+<div class="team team-side">
+
+<div class="team-icon">⚽</div>
+
+<div id="awayTeam">Real United</div>
+
+</div>
+
+</div>
+
+<button class="play" onclick="playMatch()">
+⚽ НАЧАТЬ МАТЧ
+</button>
+
+<button class="play secondary-play" onclick="openTransferMarket()">
+💰 ТРАНСФЕРНЫЙ МАРКЕТ
+</button>
+
+</div>
+
+
+<div class="career-menu">
+
+<div class="menu-card" onclick="openSquad()">
+<div class="menu-icon">👥</div>
+<div class="menu-text">СОСТАВ</div>
+</div>
+
+<div class="menu-card" onclick="openTransferMarket()">
+<div class="menu-icon">🔄</div>
+<div class="menu-text">ТРАНСФЕРЫ</div>
+</div>
+
+<div class="menu-card" onclick="showTable()">
+<div class="menu-icon">📊</div>
+<div class="menu-text">ТАБЛИЦА</div>
+</div>
+
+<div class="menu-card" onclick="showCalendar()">
+<div class="menu-icon">📅</div>
+<div class="menu-text">КАЛЕНДАРЬ</div>
+</div>
+
+<div class="menu-card" onclick="showStadium()">
+<div class="menu-icon">🏟️</div>
+<div class="menu-text">СТАДИОН</div>
+</div>
+
+<div class="menu-card" onclick="showCoach()">
+<div class="menu-icon">👔</div>
+<div class="menu-text">ТРЕНЕР</div>
+</div>
+
+</div>
+
+
+<div class="news">
+
+<div class="description">
+📰 ПОСЛЕДНИЕ НОВОСТИ
+</div>
+
+<div class="news-item">
+🔥 Новый сезон начинается!
+</div>
+
+<div class="news-item">
+📈 Президент следит за результатами команды.
+</div>
+
+<div class="news-item">
+⚽ Команда готовится к следующему матчу.
+</div>
+
+</div>
+
+</div>
+
+
+<div class="side-column">
+
+<div class="objective-card">
+
+<div class="card-title">🎯 ЦЕЛЬ СЕЗОНА</div>
+
+<div id="clubObjective" class="objective-main">
+Выжить
+</div>
+
+<div class="objective-sub">
+Президент следит за результатами команды.
+</div>
+
+</div>
+
+
+<div class="form-card">
+
+<div class="card-title">
+📈 ПОСЛЕДНИЕ РЕЗУЛЬТАТЫ
+</div>
+
+<div class="form-list">
+
+<div class="form-result win">В</div>
+<div class="form-result win">В</div>
+<div class="form-result draw">Н</div>
+<div class="form-result loss">П</div>
+<div class="form-result win">В</div>
+
+</div>
+
+</div>
+
+
+<div class="quick-card">
+
+<div class="card-title">
+📋 ИНФОРМАЦИЯ
+</div>
+
+<div class="quick-row">
+<span>Клуб</span>
+<strong id="quickClub">Northbridge FC</strong>
+</div>
+
+<div class="quick-row">
+<span>Тренер</span>
+<strong id="quickCoach">-</strong>
+</div>
+
+<div class="quick-row">
+<span>Сезон</span>
+<strong id="quickSeason">1</strong>
+</div>
+
+<div class="quick-row">
+<span>Трофеи</span>
+<strong id="quickTrophies">0</strong>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+</div>
+
+
+<!-- =========================
+     КОНЕЦ СЕЗОНА
+========================= -->
+
+<div id="seasonEndScreen" class="screen hidden">
+
+<div class="season-end">
+
+<div class="trophy">🏆</div>
+
+<div class="season-title">
+СЕЗОН ЗАВЕРШЁН!
+</div>
+
+<div class="season-subtitle">
+Сезон завершён. Теперь реши судьбу тренера.
+</div>
+
+<div class="season-result">
+
+<div>
+<span>🏟️ Клуб</span>
+<strong id="seasonClub">Northbridge FC</strong>
+</div>
+
+<div>
+<span>📅 Сезон</span>
+<strong id="finishedSeason">1</strong>
+</div>
+
+<div>
+<span>🏆 Трофеи</span>
+<strong id="seasonTrophies">0</strong>
+</div>
+
+<div>
+<span>⭐ Рейтинг тренера</span>
+<strong id="seasonCoachRating">65</strong>
+</div>
+
+</div>
+
+<div class="season-buttons">
+
+<button class="stay-button" onclick="stayAtClub()">
+🏠 ОСТАТЬСЯ В ЭТОМ КЛУБЕ
+</button>
+
+<button class="new-club-button" onclick="goToNewClub()">
+🔄 ПЕРЕЙТИ В НОВЫЙ КЛУБ
+</button>
+
+</div>
+
+</div>
+</div>
+
+
+<!-- =========================
+     НОВЫЙ КЛУБ
+========================= -->
+
+<div id="newClubScreen" class="screen hidden">
+
+<div class="box">
+
+<button class="back" onclick="backToSeasonEnd()">
+← НАЗАД
+</button>
+
+<h2>🔄 Новый клуб</h2>
+
+<p class="description">
+Выбери клуб для следующего сезона.
+</p>
+
+<div class="club-list">
+
+<div class="club" onclick="chooseNewClub('Northbridge FC','🦅')">
+<div class="club-top">
+<div class="club-logo">🦅</div>
+<div>
+<div class="club-name">Northbridge FC</div>
+<div class="club-country">🏴 Англия</div>
+</div>
+</div>
+
+<div class="club-info">
+<div class="stat"><small>Сила</small><strong>48</strong></div>
+<div class="stat"><small>Цель</small><strong>Выжить</strong></div>
+<div class="stat"><small>Состав</small><strong>16</strong></div>
+</div>
+</div>
+
+
+<div class="club" onclick="chooseNewClub('Real Costa','🌴')">
+<div class="club-top">
+<div class="club-logo">🌴</div>
+<div>
+<div class="club-name">Real Costa</div>
+<div class="club-country">🇪🇸 Испания</div>
+</div>
+</div>
+
+<div class="club-info">
+<div class="stat"><small>Сила</small><strong>51</strong></div>
+<div class="stat"><small>Цель</small><strong>Топ-10</strong></div>
+<div class="stat"><small>Состав</small><strong>16</strong></div>
+</div>
+</div>
+
+
+<div class="club" onclick="chooseNewClub('SV Bergheim','🐺')">
+<div class="club-top">
+<div class="club-logo">🐺</div>
+<div>
+<div class="club-name">SV Bergheim</div>
+<div class="club-country">🇩🇪 Германия</div>
+</div>
+</div>
+
+<div class="club-info">
+<div class="stat"><small>Сила</small><strong>45</strong></div>
+<div class="stat"><small>Цель</small><strong>Молодёжь</strong></div>
+<div class="stat"><small>Состав</small><strong>16</strong></div>
+</div>
+</div>
+
+</div>
+
+</div>
+</div>
+
+
+<!-- =========================
+     СОСТАВ
+========================= -->
+
+<div id="squadScreen" class="screen hidden">
+
+<div class="squad">
+
+<button class="back" onclick="backToCareerHome()">
+← НАЗАД
+</button>
+
+<div class="squad-title">👥 СОСТАВ</div>
+
+<div id="squadClubName" class="squad-subtitle">
+Northbridge FC
+</div>
+
+<div class="football-pitch">
+
+<div class="center-line"></div>
+<div class="center-circle"></div>
+
+<div class="penalty-area top-area"></div>
+<div class="goal-area top-goal"></div>
+
+<div class="penalty-area bottom-area"></div>
+<div class="goal-area bottom-goal"></div>
+
+<div class="field-player goalkeeper" id="fieldPlayer0" onclick="selectFieldPlayer(0)">
+🧤<span></span><small></small>
+</div>
+
+<div class="field-player d1" id="fieldPlayer1" onclick="selectFieldPlayer(1)">
+🛡️<span></span><small></small>
+</div>
+
+<div class="field-player d2" id="fieldPlayer2" onclick="selectFieldPlayer(2)">
+🛡️<span></span><small></small>
+</div>
+
+<div class="field-player d3" id="fieldPlayer3" onclick="selectFieldPlayer(3)">
+🛡️<span></span><small></small>
+</div>
+
+<div class="field-player d4" id="fieldPlayer4" onclick="selectFieldPlayer(4)">
+🛡️<span></span><small></small>
+</div>
+
+<div class="field-player m1" id="fieldPlayer5" onclick="selectFieldPlayer(5)">
+⚙️<span></span><small></small>
+</div>
+
+<div class="field-player m2" id="fieldPlayer6" onclick="selectFieldPlayer(6)">
+⚙️<span></span><small></small>
+</div>
+
+<div class="field-player cam" id="fieldPlayer7" onclick="selectFieldPlayer(7)">
+⭐<span></span><small></small>
+</div>
+
+<div class="field-player s1" id="fieldPlayer8" onclick="selectFieldPlayer(8)">
+⚡<span></span><small></small>
+</div>
+
+<div class="field-player s2" id="fieldPlayer9" onclick="selectFieldPlayer(9)">
+⚡<span></span><small></small>
+</div>
+
+</div>
+
+<div id="swapHint" class="swap-hint hidden">
+🔄 Теперь выбери запасного игрока
+</div>
+
+<div class="section">
+
+<div class="section-title">🪑 ЗАПАСНЫЕ</div>
+
+<div id="subPlayers" class="players"></div>
+
+</div>
+
+</div>
+</div>
+
+
+<script>
+
+/* =====================================================
+   СОСТОЯНИЕ
+===================================================== */
+
+let selectedClub="";
+let selectedLogo="";
+let coachName="";
+let selectedSaveSlot=null;
+
+let currentPlayers=[];
+let selectedFieldPlayer=null;
+let currentSeason=1;
+
+
+/* =====================================================
+   КЛУБЫ
+===================================================== */
+
+const clubData={
+
+"Northbridge FC":{
+logo:"🦅",
+country:"Англия",
+stadium:"Northbridge Arena",
+objective:"Выжить"
+},
+
+"Real Costa":{
+logo:"🌴",
+country:"Испания",
+stadium:"Costa Stadium",
+objective:"Топ-10"
+},
+
+"SV Bergheim":{
+logo:"🐺",
+country:"Германия",
+stadium:"Bergheim Stadion",
+objective:"Молодёжь"
+}
+
+};
+
+
+/* =====================================================
+   СОСТАВЫ
+===================================================== */
+
+const squads={
+
+"Northbridge FC":[
+{name:"Liam Carter",pos:"ВР",rating:62,value:"€120K"},
+{name:"Ethan Brooks",pos:"ЦЗ",rating:58,value:"€80K"},
+{name:"Noah Wilson",pos:"ЦЗ",rating:60,value:"€95K"},
+{name:"Jack Turner",pos:"ПЗ",rating:59,value:"€75K"},
+{name:"Oliver Reed",pos:"ЛЗ",rating:61,value:"€110K"},
+{name:"Harry Collins",pos:"ЦП",rating:63,value:"€140K"},
+{name:"Leo Parker",pos:"ЦП",rating:60,value:"€100K"},
+{name:"Daniel Scott",pos:"ЦАП",rating:64,value:"€160K"},
+{name:"James Moore",pos:"ПВ",rating:62,value:"€130K"},
+{name:"Charlie Adams",pos:"ЛВ",rating:65,value:"€175K"},
+{name:"Ryan Mitchell",pos:"НАП",rating:67,value:"€210K"},
+{name:"Ben Foster",pos:"ВР",rating:55,value:"€55K"},
+{name:"Tom Evans",pos:"ЦЗ",rating:54,value:"€50K"},
+{name:"Alex Wood",pos:"ЦП",rating:57,value:"€70K"},
+{name:"Sam Green",pos:"ЛВ",rating:56,value:"€65K"},
+{name:"Max Hill",pos:"НАП",rating:58,value:"€80K"}
+],
+
+"Real Costa":[
+{name:"Mateo Ruiz",pos:"ВР",rating:65,value:"€180K"},
+{name:"Carlos Vega",pos:"ЦЗ",rating:63,value:"€150K"},
+{name:"Diego Torres",pos:"ЦЗ",rating:65,value:"€190K"},
+{name:"Luis Moreno",pos:"ПЗ",rating:62,value:"€130K"},
+{name:"Pablo Santos",pos:"ЛЗ",rating:64,value:"€170K"},
+{name:"Adrian Costa",pos:"ЦП",rating:67,value:"€230K"},
+{name:"Sergio Diaz",pos:"ЦП",rating:65,value:"€200K"},
+{name:"Marco Silva",pos:"ЦАП",rating:69,value:"€280K"},
+{name:"Alejandro Cruz",pos:"ПВ",rating:66,value:"€220K"},
+{name:"Javier Luna",pos:"ЛВ",rating:68,value:"€250K"},
+{name:"Rafael Romero",pos:"НАП",rating:70,value:"€320K"},
+{name:"Ivan Marquez",pos:"ВР",rating:58,value:"€70K"},
+{name:"Hugo Perez",pos:"ЦЗ",rating:57,value:"€65K"},
+{name:"Manuel Diaz",pos:"ЦП",rating:60,value:"€100K"},
+{name:"Nico Ramos",pos:"ЛВ",rating:59,value:"€90K"},
+{name:"Toni Garcia",pos:"НАП",rating:61,value:"€120K"}
+],
+
+"SV Bergheim":[
+{name:"Felix Bauer",pos:"ВР",rating:59,value:"€85K"},
+{name:"Lukas Weber",pos:"ЦЗ",rating:55,value:"€55K"},
+{name:"Jonas Klein",pos:"ЦЗ",rating:57,value:"€70K"},
+{name:"Paul Fischer",pos:"ПЗ",rating:54,value:"€50K"},
+{name:"Erik Wolf",pos:"ЛЗ",rating:56,value:"€65K"},
+{name:"Leon Hartmann",pos:"ЦП",rating:60,value:"€100K"},
+{name:"Maximilian Koch",pos:"ЦП",rating:58,value:"€80K"},
+{name:"Tim Neumann",pos:"ЦАП",rating:61,value:"€120K"},
+{name:"Finn Scholz",pos:"ПВ",rating:57,value:"€75K"},
+{name:"Niklas Braun",pos:"ЛВ",rating:59,value:"€95K"},
+{name:"Lennard Haas",pos:"НАП",rating:63,value:"€145K"},
+{name:"Moritz Jung",pos:"ВР",rating:51,value:"€35K"},
+{name:"Jan Vogel",pos:"ЦЗ",rating:50,value:"€30K"},
+{name:"David König",pos:"ЦП",rating:52,value:"€40K"},
+{name:"Emil Roth",pos:"ЛВ",rating:53,value:"€45K"},
+{name:"Oskar Frank",pos:"НАП",rating:54,value:"€50K"}
+]
+
+};
+
+
+/* =====================================================
+   КЛЮЧИ
+===================================================== */
+
+function clubKey(slot){
+return "footballJourneyClub_"+slot;
+}
+
+function coachKey(slot){
+return "footballJourneyCoach_"+slot;
+}
+
+function budgetKey(slot){
+return "footballJourneyBudget_"+slot;
+}
+
+function squadKey(slot){
+return "footballJourneySquad_"+slot;
+}
+
+function seasonKey(slot){
+return "footballJourneySeason_"+slot;
+}
+
+function ratingKey(slot){
+return "footballJourneyCoachRating_"+slot;
+}
+
+function trophiesKey(slot){
+return "footballJourneyTrophies_"+slot;
+}
+
+
+/* =====================================================
+   ДАННЫЕ
+===================================================== */
+
+function getCareerBudget(slot){
+if(!slot)return 300000;
+const v=localStorage.getItem(budgetKey(slot));
+return v!==null?Number(v):300000;
+}
+
+function saveCareerBudget(slot,value){
+if(slot)localStorage.setItem(budgetKey(slot),String(value));
+}
+
+function getSeason(slot){
+if(!slot)return 1;
+const v=localStorage.getItem(seasonKey(slot));
+return v!==null?Number(v):1;
+}
+
+function saveSeason(slot,value){
+if(slot)localStorage.setItem(seasonKey(slot),String(value));
+}
+
+function getCoachRating(slot){
+if(!slot)return 65;
+const v=localStorage.getItem(ratingKey(slot));
+return v!==null?Number(v):65;
+}
+
+function saveCoachRating(slot,value){
+if(slot)localStorage.setItem(ratingKey(slot),String(value));
+}
+
+function getTrophies(slot){
+if(!slot)return 0;
+const v=localStorage.getItem(trophiesKey(slot));
+return v!==null?Number(v):0;
+}
+
+function saveTrophies(slot,value){
+if(slot)localStorage.setItem(trophiesKey(slot),String(value));
+}
+
+function getCareerSquad(slot,club){
+
+if(!slot)return [];
+
+const saved=localStorage.getItem(squadKey(slot));
+
+if(saved){
+
+try{
+
+const parsed=JSON.parse(saved);
+
+if(Array.isArray(parsed)&&parsed.length){
+return parsed;
+}
+
+}catch(e){}
+
+}
+
+return squads[club]
+? squads[club].map(p=>({...p}))
+:[];
+
+}
+
+function saveCareerSquad(slot,squad){
+
+if(slot){
+
+localStorage.setItem(
+squadKey(slot),
+JSON.stringify(squad)
+);
+
+}
+
+}
+
+
+/* =====================================================
+   СИНХРОНИЗАЦИЯ
+===================================================== */
+
+function syncCareerState(){
+
+if(selectedSaveSlot===null)return false;
+
+const slot=Number(selectedSaveSlot);
+
+const savedClub=localStorage.getItem(clubKey(slot));
+const savedCoach=localStorage.getItem(coachKey(slot));
+
+if(savedClub)selectedClub=savedClub;
+if(savedCoach)coachName=savedCoach;
+
+if(!selectedClub)return false;
+
+const data=clubData[selectedClub];
+
+selectedLogo=data?data.logo:"⚽";
+currentSeason=getSeason(slot);
+
+setCurrentCareerStorage();
+
+return true;
+}
+
+
+/* =====================================================
+   ЭКРАНЫ
+===================================================== */
+
+function hideAllScreens(){
+
+[
+"mainMenu",
+"saveSlotsScreen",
+"careerScreen",
+"clubScreen",
+"careerHome",
+"seasonEndScreen",
+"newClubScreen",
+"squadScreen"
+].forEach(id=>{
+
+const el=document.getElementById(id);
+
+if(el)el.classList.add("hidden");
+
+});
+
+}
+
+
+/* =====================================================
+   СОХРАНЕНИЯ
+===================================================== */
+
+function openSaveSlots(){
+
+renderSaveSlots();
+
+hideAllScreens();
+
+document
+.getElementById("saveSlotsScreen")
+.classList.remove("hidden");
+
+}
+
+function renderSaveSlots(){
+
+const container=document.getElementById("saveSlots");
+
+container.innerHTML="";
+
+for(let i=1;i<=4;i++){
+
+const club=localStorage.getItem(clubKey(i));
+const coach=localStorage.getItem(coachKey(i));
+
+if(club&&coach){
+
+const data=clubData[club]||{logo:"⚽"};
+
+container.innerHTML+=`
+
+<div class="save-slot">
+
+<div class="save-slot-title">
+${data.logo} Карьера ${i}
+</div>
+
+<div class="save-slot-info">
+
+👔 ${coach}<br>
+🏟️ ${club}<br>
+📅 Сезон ${getSeason(i)}<br>
+⭐ Рейтинг ${getCoachRating(i)}<br>
+🏆 Трофеи ${getTrophies(i)}<br>
+💰 €${formatMoney(getCareerBudget(i))}
+
+</div>
+
+<div class="save-slot-buttons">
+
+<button onclick="loadCareer(${i})">
+▶️ ПРОДОЛЖИТЬ
+</button>
+
+<button class="delete-save" onclick="deleteCareer(${i})">
+🗑️ УДАЛИТЬ
+</button>
+
+</div>
+
+</div>
+
+`;
+
+}else{
+
+container.innerHTML+=`
+
+<div class="save-slot">
+
+<div class="save-slot-title">
+💾 Карьера ${i}
+</div>
+
+<div class="save-slot-info">
+Пусто
+</div>
+
+<button onclick="newCareerFromSlot(${i})" style="width:100%">
+➕ НОВАЯ КАРЬЕРА
+</button>
+
+</div>
+
+`;
+
+}
+
+}
+
+}
+
+
+/* =====================================================
+   НОВАЯ КАРЬЕРА
+===================================================== */
+
+function newCareerFromSlot(slot){
+
+selectedSaveSlot=Number(slot);
+
+selectedClub="";
+selectedLogo="";
+coachName="";
+currentSeason=1;
+currentPlayers=[];
+selectedFieldPlayer=null;
+
+document.getElementById("coachName").value="";
+
+document
+.getElementById("startButton")
+.classList.add("hidden");
+
+document
+.querySelectorAll("#clubScreen .club")
+.forEach(c=>c.classList.remove("selected"));
+
+hideAllScreens();
+
+document
+.getElementById("careerScreen")
+.classList.remove("hidden");
+
+}
+
+
+/* =====================================================
+   ЗАГРУЗКА
+===================================================== */
+
+function loadCareer(slot){
+
+slot=Number(slot);
+
+const club=localStorage.getItem(clubKey(slot));
+const coach=localStorage.getItem(coachKey(slot));
+
+if(!club||!coach){
+
+alert("Сохранение не найдено.");
+return;
+
+}
+
+selectedSaveSlot=slot;
+selectedClub=club;
+coachName=coach;
+
+syncCareerState();
+updateCareerHome();
+
+hideAllScreens();
+
+document
+.getElementById("careerHome")
+.classList.remove("hidden");
+
+}
+
+
+/* =====================================================
+   СОЗДАНИЕ
+===================================================== */
+
+function showClubs(){
+
+coachName=document
+.getElementById("coachName")
+.value
+.trim();
+
+if(!coachName){
+
+alert("Введите имя тренера!");
+return;
+
+}
+
+hideAllScreens();
+
+document
+.getElementById("clubScreen")
+.classList.remove("hidden");
+
+}
+
+function selectClub(element,name,logo){
+
+document
+.querySelectorAll("#clubScreen .club")
+.forEach(c=>c.classList.remove("selected"));
+
+element.classList.add("selected");
+
+selectedClub=name;
+selectedLogo=logo;
+
+document
+.getElementById("startButton")
+.classList.remove("hidden");
+
+}
+
+
+/* =====================================================
+   СТАРТ КАРЬЕРЫ
+===================================================== */
+
+function startCareer(){
+
+if(!selectedClub){
+
+alert("Выберите клуб!");
+return;
+
+}
+
+if(selectedSaveSlot===null){
+
+alert("Слот не выбран!");
+return;
+
+}
+
+const slot=Number(selectedSaveSlot);
+
+localStorage.setItem(clubKey(slot),selectedClub);
+localStorage.setItem(coachKey(slot),coachName);
+
+saveCareerBudget(slot,300000);
+saveSeason(slot,1);
+saveCoachRating(slot,65);
+saveTrophies(slot,0);
+
+const freshSquad=squads[selectedClub]
+?squads[selectedClub].map(p=>({...p}))
+:[];
+
+saveCareerSquad(slot,freshSquad);
+
+currentPlayers=freshSquad;
+currentSeason=1;
+
+syncCareerState();
+updateCareerHome();
+
+hideAllScreens();
+
+document
+.getElementById("careerHome")
+.classList.remove("hidden");
+
+}
+
+
+/* =====================================================
+   ЛОББИ
+===================================================== */
+
+function updateCareerHome(){
+
+if(selectedSaveSlot===null)return;
+
+syncCareerState();
+
+const slot=Number(selectedSaveSlot);
+
+const data=clubData[selectedClub]||{
+logo:"⚽",
+country:"-",
+stadium:"-",
+objective:"-"
+};
+
+document.getElementById("careerClub").textContent=selectedClub;
+document.getElementById("careerCoach").textContent=coachName;
+
+document.getElementById("careerLogo").textContent=data.logo;
+document.getElementById("homeLogo").textContent=data.logo;
+
+document.getElementById("homeTeam").textContent=selectedClub;
+
+document.getElementById("careerBudget").textContent=
+"€"+formatMoney(getCareerBudget(slot));
+
+document.getElementById("coachRating").textContent=
+getCoachRating(slot);
+
+document.getElementById("careerSeason").textContent=
+getSeason(slot);
+
+document.getElementById("careerTrophies").textContent=
+getTrophies(slot);
+
+document.getElementById("stadiumName").textContent=
+data.stadium;
+
+document.getElementById("countryName").textContent=
+data.country;
+
+document.getElementById("clubObjective").textContent=
+data.objective;
+
+document.getElementById("quickClub").textContent=
+selectedClub;
+
+document.getElementById("quickCoach").textContent=
+coachName;
+
+document.getElementById("quickSeason").textContent=
+getSeason(slot);
+
+document.getElementById("quickTrophies").textContent=
+getTrophies(slot);
+
+document.getElementById("squadClubName").textContent=
+selectedClub;
+
+setCurrentCareerStorage();
+
+}
+
+
+/* =====================================================
+   ТЕКУЩАЯ КАРЬЕРА
+===================================================== */
+
+function setCurrentCareerStorage(){
+
+if(selectedSaveSlot===null)return;
+
+const slot=Number(selectedSaveSlot);
+
+localStorage.setItem(
+"footballJourneyCurrentSlot",
+String(slot)
+);
+
+localStorage.setItem(
+"footballJourneyCurrentClub",
+selectedClub
+);
+
+localStorage.setItem(
+"footballJourneyCurrentCoach",
+coachName
+);
+
+}
+
+
+/* =====================================================
+   МАТЧ
+===================================================== */
+
+function playMatch(){
+
+if(selectedSaveSlot===null){
+
+alert("Сначала загрузите карьеру.");
+return;
+
+}
+
+syncCareerState();
+
+const slot=Number(selectedSaveSlot);
+
+localStorage.setItem(
+clubKey(slot),
+selectedClub
+);
+
+setCurrentCareerStorage();
+
+localStorage.setItem(
+"footballJourneyMatchHome",
+selectedClub
+);
+
+localStorage.setItem(
+"footballJourneyMatchAway",
+"Real United"
+);
+
+window.location.href=
+"match.html?slot="+encodeURIComponent(slot);
+
+}
+
+
+/* =====================================================
+   КОНЕЦ СЕЗОНА
+===================================================== */
+
+function openSeasonEnd(){
+
+if(selectedSaveSlot===null)return;
+
+syncCareerState();
+
+const slot=Number(selectedSaveSlot);
+
+document.getElementById("seasonClub")
+.textContent=selectedClub;
+
+document.getElementById("finishedSeason")
+.textContent=getSeason(slot);
+
+document.getElementById("seasonCoachRating")
+.textContent=getCoachRating(slot);
+
+document.getElementById("seasonTrophies")
+.textContent=getTrophies(slot);
+
+hideAllScreens();
+
+document
+.getElementById("seasonEndScreen")
+.classList.remove("hidden");
+
+}
+
+
+/* =====================================================
+   ОСТАТЬСЯ
+===================================================== */
+
+function stayAtClub(){
+
+if(selectedSaveSlot===null)return;
+
+syncCareerState();
+
+const slot=Number(selectedSaveSlot);
+
+let season=getSeason(slot);
+
+season++;
+
+saveSeason(slot,season);
+
+let budget=getCareerBudget(slot);
+
+budget+=100000;
+
+saveCareerBudget(slot,budget);
+
+localStorage.setItem(
+clubKey(slot),
+selectedClub
+);
+
+localStorage.setItem(
+coachKey(slot),
+coachName
+);
+
+syncCareerState();
+updateCareerHome();
+
+hideAllScreens();
+
+document
+.getElementById("careerHome")
+.classList.remove("hidden");
+
+renderSaveSlots();
+
+}
+
+
+/* =====================================================
+   НОВЫЙ КЛУБ
+===================================================== */
+
+function goToNewClub(){
+
+if(selectedSaveSlot===null)return;
+
+syncCareerState();
+
+hideAllScreens();
+
+document
+.getElementById("newClubScreen")
+.classList.remove("hidden");
+
+}
+
+
+/* =====================================================
+   ВЫБОР НОВОГО КЛУБА
+===================================================== */
+
+function chooseNewClub(name,logo){
+
+if(selectedSaveSlot===null){
+
+alert("Сохранение не найдено.");
+return;
+
+}
+
+const slot=Number(selectedSaveSlot);
+
+/*
+    НОВЫЙ КЛУБ
+*/
+
+selectedClub=name;
+selectedLogo=logo;
+
+localStorage.setItem(
+clubKey(slot),
+name
+);
+
+localStorage.setItem(
+coachKey(slot),
+coachName
+);
+
+
+/*
+    НОВЫЙ СЕЗОН
+*/
+
+let season=getSeason(slot);
+
+season++;
+
+saveSeason(slot,season);
+
+currentSeason=season;
+
+
+/*
+    НОВЫЙ БЮДЖЕТ
+*/
+
+saveCareerBudget(slot,300000);
+
+
+/*
+    ГЛАВНОЕ:
+    ПОЛНОСТЬЮ МЕНЯЕМ СОСТАВ
+*/
+
+const newSquad=squads[name]
+?squads[name].map(p=>({...p}))
+:[];
+
+currentPlayers=newSquad;
+
+saveCareerSquad(
+slot,
+newSquad
+);
+
+
+/*
+    ОБНОВЛЯЕМ ТЕКУЩУЮ КАРЬЕРУ
+*/
+
+localStorage.setItem(
+"footballJourneyCurrentClub",
+name
+);
+
+localStorage.setItem(
+"footballJourneyMatchHome",
+name
+);
+
+syncCareerState();
+
+updateCareerHome();
+
+
+/*
+    ОЧЕНЬ ВАЖНО:
+    обновляем состав уже нового клуба
+*/
+
+document.getElementById("squadClubName")
+.textContent=name;
+
+selectedFieldPlayer=null;
+
+renderField();
+renderSubs();
+
+
+/*
+    ВОЗВРАЩАЕМСЯ В ЛОББИ
+*/
+
+hideAllScreens();
+
+document
+.getElementById("careerHome")
+.classList.remove("hidden");
+
+renderSaveSlots();
+
+console.log(
+"НОВЫЙ КЛУБ:",
+name,
+"СЕЗОН:",
+season,
+"СОСТАВ:",
+newSquad
+);
+
+}
+
+
+/* =====================================================
+   СОСТАВ
+===================================================== */
+
+function openSquad(){
+
+if(selectedSaveSlot===null)return;
+
+syncCareerState();
+
+currentPlayers=getCareerSquad(
+selectedSaveSlot,
+selectedClub
+);
+
+selectedFieldPlayer=null;
+
+document.getElementById("squadClubName")
+.textContent=selectedClub;
+
+document
+.getElementById("swapHint")
+.classList.add("hidden");
+
+renderField();
+renderSubs();
+
+hideAllScreens();
+
+document
+.getElementById("squadScreen")
+.classList.remove("hidden");
+
+}
+
+function renderField(){
+
+for(let i=0;i<10;i++){
+
+const el=document.getElementById("fieldPlayer"+i);
+const player=currentPlayers[i];
+
+if(!player){
+
+el.querySelector("span").textContent="";
+el.querySelector("small").textContent="";
+
+continue;
+
+}
+
+el.querySelector("span").textContent=player.name;
+el.querySelector("small").textContent=player.rating;
+
+el.classList.remove("selected-field");
+
+}
+
+}
+
+function renderSubs(){
+
+const container=document.getElementById("subPlayers");
+
+container.innerHTML="";
+
+currentPlayers.slice(10).forEach((player,index)=>{
+
+const realIndex=index+10;
+
+container.innerHTML+=`
+
+<div class="player" onclick="selectSubPlayer(${realIndex})">
+
+<div class="player-number">
+${realIndex+1}
+</div>
+
+<div>
+
+<div class="player-name">
+${player.name}
+</div>
+
+<div class="player-position">
+${player.pos}
+</div>
+
+</div>
+
+<div class="player-rating">
+${player.rating}
+</div>
+
+<div class="player-value">
+${player.value||""}
+</div>
+
+</div>
+
+`;
+
+});
+
+}
+
+function selectFieldPlayer(index){
+
+if(!currentPlayers[index])return;
+
+if(selectedFieldPlayer!==null){
+
+const old=document.getElementById(
+"fieldPlayer"+selectedFieldPlayer
+);
+
+if(old)old.classList.remove("selected-field");
+
+}
+
+selectedFieldPlayer=index;
+
+document
+.getElementById("fieldPlayer"+index)
+.classList.add("selected-field");
+
+document
+.getElementById("swapHint")
+.classList.remove("hidden");
+
+}
+
+function selectSubPlayer(index){
+
+if(selectedFieldPlayer===null){
+
+alert("Сначала выбери игрока на поле!");
+return;
+
+}
+
+const field=selectedFieldPlayer;
+
+const temp=currentPlayers[field];
+
+currentPlayers[field]=currentPlayers[index];
+currentPlayers[index]=temp;
+
+saveCareerSquad(
+selectedSaveSlot,
+currentPlayers
+);
+
+selectedFieldPlayer=null;
+
+document
+.getElementById("swapHint")
+.classList.add("hidden");
+
+renderField();
+renderSubs();
+
+}
+
+function backToCareerHome(){
+
+saveCareerSquad(
+selectedSaveSlot,
+currentPlayers
+);
+
+syncCareerState();
+updateCareerHome();
+
+hideAllScreens();
+
+document
+.getElementById("careerHome")
+.classList.remove("hidden");
+
+}
+
+
+/* =====================================================
+   ТРАНСФЕРЫ
+===================================================== */
+
+function openTransferMarket(){
+
+if(selectedSaveSlot===null){
+
+alert("Сначала загрузите карьеру.");
+return;
+
+}
+
+syncCareerState();
+
+const slot=Number(selectedSaveSlot);
+
+localStorage.setItem(
+"footballJourneyBudget",
+String(getCareerBudget(slot))
+);
+
+localStorage.setItem(
+"footballJourneySquad",
+JSON.stringify(
+getCareerSquad(slot,selectedClub)
+)
+);
+
+window.location.href=
+"transfer.html?slot="+encodeURIComponent(slot);
+
+}
+
+
+/* =====================================================
+   УДАЛЕНИЕ
+===================================================== */
+
+function deleteCareer(slot){
+
+if(!confirm("Удалить карьеру "+slot+"?")){
+return;
+}
+
+[
+"footballJourneyClub_",
+"footballJourneyCoach_",
+"footballJourneyBudget_",
+"footballJourneySquad_",
+"footballJourneySeason_",
+"footballJourneyCoachRating_",
+"footballJourneyTrophies_"
+].forEach(prefix=>{
+
+localStorage.removeItem(
+prefix+slot
+);
+
+});
+
+if(
+Number(localStorage.getItem(
+"footballJourneyCurrentSlot"
+))===Number(slot)
+){
+
+localStorage.removeItem(
+"footballJourneyCurrentSlot"
+);
+
+localStorage.removeItem(
+"footballJourneyCurrentClub"
+);
+
+localStorage.removeItem(
+"footballJourneyCurrentCoach"
+);
+
+localStorage.removeItem(
+"footballJourneyMatchHome"
+);
+
+localStorage.removeItem(
+"footballJourneyMatchAway"
+);
+
+}
+
+renderSaveSlots();
+
+}
+
+
+/* =====================================================
+   НАЗАД
+===================================================== */
+
+function backToMenu(){
+
+hideAllScreens();
+
+document
+.getElementById("mainMenu")
+.classList.remove("hidden");
+
+}
+
+function backToSaveSlots(){
+openSaveSlots();
+}
+
+function backToCareer(){
+
+hideAllScreens();
+
+document
+.getElementById("careerScreen")
+.classList.remove("hidden");
+
+}
+
+function backToSeasonEnd(){
+openSeasonEnd();
+}
+
+
+/* =====================================================
+   ДОПОЛНИТЕЛЬНО
+===================================================== */
+
+function showTable(){
+
+alert(
+"📊 ТАБЛИЦА ЧЕМПИОНАТА\n\n"+
+selectedClub+
+" продолжает борьбу за свою цель."
+);
+
+}
+
+function showCalendar(){
+
+alert(
+"📅 КАЛЕНДАРЬ\n\n"+
+"Следующий матч:\n"+
+selectedClub+
+" — Real United"
+);
+
+}
+
+function showStadium(){
+
+const data=clubData[selectedClub];
+
+alert(
+"🏟️ "+
+(data?data.stadium:"Стадион")+
+"\n\nВместимость: 3 200"
+);
+
+}
+
+function showCoach(){
+
+alert(
+"👔 Тренер: "+
+coachName+
+"\n⭐ Рейтинг: "+
+getCoachRating(selectedSaveSlot)
+);
+
+}
+
+function settings(){
+
+alert(
+"⚙️ Настройки скоро будут доступны."
+);
+
+}
+
+function formatMoney(value){
+
+return Number(value)
+.toLocaleString("ru-RU");
+
+}
+
+
+/* =====================================================
+   ВОЗВРАТ ИЗ MATCH.HTML
+===================================================== */
+
+(function(){
+
+const params=new URLSearchParams(
+window.location.search
+);
+
+let slot=
+params.get("slot")||
+localStorage.getItem(
+"footballJourneyCurrentSlot"
+);
+
+if(slot){
+
+slot=Number(slot);
+
+if(slot>=1&&slot<=4){
+
+selectedSaveSlot=slot;
+
+}
+
+}
+
+
+/*
+    КОНЕЦ СЕЗОНА
+*/
+
+if(
+params.get("seasonEnd")==="1" &&
+selectedSaveSlot!==null
+){
+
+selectedClub=
+localStorage.getItem(
+clubKey(selectedSaveSlot)
+)||"Northbridge FC";
+
+coachName=
+localStorage.getItem(
+coachKey(selectedSaveSlot)
+)||"";
+
+syncCareerState();
+
+openSeasonEnd();
+
+try{
+
+window.history.replaceState(
+{},
+document.title,
+window.location.pathname
+);
+
+}catch(e){}
+
+return;
+
+}
+
+
+/*
+    ОБЫЧНЫЙ ВОЗВРАТ
+*/
+
+if(
+params.get("returnToCareer")==="1" &&
+selectedSaveSlot!==null
+){
+
+loadCareer(selectedSaveSlot);
+
+try{
+
+window.history.replaceState(
+{},
+document.title,
+window.location.pathname
+);
+
+}catch(e){}
+
+return;
+
+}
+
+
+/*
+    ОТКРЫТИЕ INDEX
+*/
+
+hideAllScreens();
+
+document
+.getElementById("mainMenu")
+.classList.remove("hidden");
+
+})();
+
+</script>
+
+</body>
+</html>

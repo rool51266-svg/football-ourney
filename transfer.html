@@ -1,0 +1,1999 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>Football Journey — Transfer Market</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    min-height:100vh;
+    font-family:Arial,sans-serif;
+    color:white;
+    background:
+        radial-gradient(circle at 20% 0%,#164b78 0,transparent 35%),
+        radial-gradient(circle at 90% 10%,#123b63 0,transparent 30%),
+        linear-gradient(145deg,#061426,#020712 75%);
+}
+
+button,input,select{
+    font-family:Arial,sans-serif;
+}
+
+button{
+    border:1px solid rgba(70,160,255,.45);
+    border-radius:12px;
+    background:rgba(12,38,67,.95);
+    color:white;
+    padding:13px 16px;
+    font-size:14px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.2s;
+}
+
+button:hover{
+    transform:translateY(-2px);
+    background:#19598d;
+    box-shadow:0 7px 20px rgba(0,0,0,.25);
+}
+
+.app{
+    width:100%;
+    max-width:1200px;
+    margin:auto;
+    padding:20px;
+}
+
+/* HEADER */
+
+.topbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    margin-bottom:18px;
+}
+
+.back{
+    padding:10px 16px;
+}
+
+.title{
+    text-align:center;
+    flex:1;
+}
+
+.title h1{
+    font-size:31px;
+    letter-spacing:3px;
+    text-shadow:0 0 20px #1683d8;
+}
+
+.title p{
+    color:#7894ae;
+    font-size:11px;
+    letter-spacing:2px;
+    margin-top:5px;
+}
+
+.beta{
+    display:inline-block;
+    margin-left:7px;
+    padding:4px 8px;
+    border-radius:8px;
+    font-size:10px;
+    vertical-align:middle;
+    color:#bde7ff;
+    background:rgba(20,110,180,.35);
+    border:1px solid rgba(80,180,255,.5);
+}
+
+/* CLUB INFO */
+
+.club-panel{
+    display:grid;
+    grid-template-columns:1.5fr 1fr 1fr 1fr;
+    gap:12px;
+    margin-bottom:18px;
+}
+
+.info-card{
+    background:rgba(7,25,46,.94);
+    border:1px solid rgba(70,160,255,.25);
+    border-radius:17px;
+    padding:17px;
+    box-shadow:0 8px 25px rgba(0,0,0,.15);
+}
+
+.info-label{
+    color:#7894ae;
+    font-size:11px;
+    margin-bottom:7px;
+}
+
+.info-value{
+    font-size:20px;
+    font-weight:bold;
+}
+
+.club-card{
+    display:flex;
+    align-items:center;
+    gap:13px;
+}
+
+.club-logo{
+    width:54px;
+    height:54px;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#123d69;
+    font-size:28px;
+    border:1px solid rgba(80,170,255,.35);
+}
+
+.budget{
+    color:#76d5ff;
+    font-size:23px;
+}
+
+/* CONTROLS */
+
+.market-panel{
+    background:rgba(7,25,46,.92);
+    border:1px solid rgba(70,160,255,.25);
+    border-radius:18px;
+    padding:17px;
+    margin-bottom:18px;
+}
+
+.market-controls{
+    display:grid;
+    grid-template-columns:1.4fr .8fr .8fr;
+    gap:10px;
+}
+
+input,select{
+    width:100%;
+    padding:14px;
+    border-radius:11px;
+    border:1px solid #315d83;
+    background:#07182b;
+    color:white;
+    outline:none;
+    font-size:14px;
+}
+
+input:focus,select:focus{
+    border-color:#2f9cff;
+    box-shadow:0 0 12px rgba(47,156,255,.15);
+}
+
+.tabs{
+    display:flex;
+    gap:8px;
+    overflow-x:auto;
+    margin-bottom:13px;
+}
+
+.tab{
+    white-space:nowrap;
+    padding:10px 13px;
+    border-radius:10px;
+    color:#9ab4cd;
+    background:rgba(255,255,255,.04);
+}
+
+.tab.active{
+    color:white;
+    background:#1261a0;
+    border-color:#2f9cff;
+}
+
+/* MARKET */
+
+.section-title{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin:20px 0 12px;
+}
+
+.section-title h2{
+    font-size:20px;
+}
+
+.section-title span{
+    color:#7894ae;
+    font-size:12px;
+}
+
+.players{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:13px;
+}
+
+.player-card{
+    background:rgba(7,25,46,.96);
+    border:1px solid rgba(70,160,255,.22);
+    border-radius:17px;
+    padding:16px;
+    transition:.2s;
+    position:relative;
+    overflow:hidden;
+}
+
+.player-card:hover{
+    transform:translateY(-3px);
+    border-color:#2f9cff;
+    box-shadow:0 12px 28px rgba(0,0,0,.3);
+}
+
+.player-card:before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    right:0;
+    height:3px;
+    background:linear-gradient(90deg,#1261a0,#1683d8);
+}
+
+.player-head{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.player-avatar{
+    width:58px;
+    height:58px;
+    border-radius:50%;
+    background:linear-gradient(145deg,#174f7b,#071a30);
+    border:1px solid rgba(80,180,255,.3);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:27px;
+}
+
+.player-name{
+    font-size:17px;
+    font-weight:bold;
+}
+
+.player-pos{
+    color:#7894ae;
+    font-size:12px;
+    margin-top:4px;
+}
+
+.rating{
+    margin-left:auto;
+    font-size:24px;
+    font-weight:bold;
+    color:#7dd3fc;
+}
+
+.player-info{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:7px;
+    margin:15px 0;
+}
+
+.stat{
+    text-align:center;
+    background:rgba(255,255,255,.035);
+    border-radius:9px;
+    padding:8px 4px;
+}
+
+.stat small{
+    display:block;
+    color:#7894ae;
+    font-size:9px;
+    margin-bottom:4px;
+}
+
+.stat strong{
+    font-size:12px;
+}
+
+.price{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:11px;
+}
+
+.price span{
+    color:#7894ae;
+    font-size:11px;
+}
+
+.price strong{
+    color:#80d8ff;
+}
+
+.player-buttons{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px;
+}
+
+.details-btn{
+    background:rgba(255,255,255,.05);
+}
+
+.buy-btn{
+    background:linear-gradient(135deg,#1261a0,#1683d8);
+    border:none;
+}
+
+/* MY SQUAD */
+
+.my-player{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.my-player .player-avatar{
+    width:50px;
+    height:50px;
+}
+
+.my-info{
+    flex:1;
+}
+
+.my-name{
+    font-weight:bold;
+}
+
+.my-meta{
+    color:#7894ae;
+    font-size:12px;
+    margin-top:4px;
+}
+
+.sell-btn{
+    background:#632525;
+    border-color:#a83a3a;
+}
+
+/* EMPTY */
+
+.empty{
+    padding:35px;
+    text-align:center;
+    border-radius:16px;
+    background:rgba(7,25,46,.8);
+    border:1px dashed rgba(70,160,255,.25);
+    color:#7894ae;
+}
+
+/* MODAL */
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.72);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    z-index:100;
+}
+
+.modal.hidden{
+    display:none;
+}
+
+.modal-box{
+    width:100%;
+    max-width:480px;
+    background:#07192e;
+    border:1px solid rgba(70,160,255,.4);
+    border-radius:20px;
+    padding:22px;
+    box-shadow:0 20px 60px rgba(0,0,0,.5);
+}
+
+.modal-head{
+    display:flex;
+    align-items:center;
+    gap:13px;
+    margin-bottom:18px;
+}
+
+.modal-avatar{
+    width:70px;
+    height:70px;
+    border-radius:50%;
+    background:#123d69;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:34px;
+}
+
+.modal-title{
+    font-size:22px;
+    font-weight:bold;
+}
+
+.modal-sub{
+    color:#7894ae;
+    margin-top:5px;
+    font-size:13px;
+}
+
+.modal-stats{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:9px;
+    margin:17px 0;
+}
+
+.modal-stat{
+    padding:12px;
+    border-radius:10px;
+    background:rgba(255,255,255,.04);
+}
+
+.modal-stat span{
+    display:block;
+    color:#7894ae;
+    font-size:10px;
+    margin-bottom:5px;
+}
+
+.modal-actions{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+}
+
+/* NEGOTIATION */
+
+.offer-box{
+    background:rgba(255,255,255,.035);
+    border-radius:13px;
+    padding:14px;
+    margin:15px 0;
+}
+
+.offer-label{
+    color:#7894ae;
+    font-size:11px;
+    margin-bottom:8px;
+}
+
+.offer-controls{
+    display:grid;
+    grid-template-columns:45px 1fr 45px;
+    gap:8px;
+}
+
+.offer-controls button{
+    padding:10px;
+}
+
+.offer-controls input{
+    text-align:center;
+}
+
+/* TOAST */
+
+.toast{
+    position:fixed;
+    left:50%;
+    bottom:25px;
+    transform:translateX(-50%) translateY(100px);
+    background:#0b2948;
+    border:1px solid #2f9cff;
+    border-radius:12px;
+    padding:13px 18px;
+    z-index:200;
+    opacity:0;
+    transition:.3s;
+    box-shadow:0 8px 30px rgba(0,0,0,.4);
+}
+
+.toast.show{
+    transform:translateX(-50%) translateY(0);
+    opacity:1;
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+    .club-panel{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .players{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .market-controls{
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:600px){
+    .app{
+        padding:13px;
+    }
+
+    .topbar{
+        align-items:flex-start;
+    }
+
+    .title h1{
+        font-size:22px;
+    }
+
+    .title p{
+        font-size:9px;
+    }
+
+    .club-panel{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .players{
+        grid-template-columns:1fr;
+    }
+
+    .club-card{
+        grid-column:1 / -1;
+    }
+
+    .player-card{
+        padding:14px;
+    }
+
+    .back{
+        font-size:11px;
+        padding:9px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <div class="topbar">
+
+        <button class="back" onclick="backToCareer()">
+            ← КАРЬЕРА
+        </button>
+
+        <div class="title">
+            <h1>
+                TRANSFER MARKET
+                <span class="beta">BETA</span>
+            </h1>
+            <p>FOOTBALL JOURNEY • TRANSFERS</p>
+        </div>
+
+        <div style="width:80px"></div>
+
+    </div>
+
+
+    <!-- ИНФОРМАЦИЯ О КЛУБЕ -->
+
+    <div class="club-panel">
+
+        <div class="info-card club-card">
+
+            <div id="clubLogo" class="club-logo">
+                ⚽
+            </div>
+
+            <div>
+                <div class="info-label">ВАШ КЛУБ</div>
+                <div id="clubName" class="info-value">
+                    -
+                </div>
+            </div>
+
+        </div>
+
+        <div class="info-card">
+
+            <div class="info-label">
+                💰 БЮДЖЕТ
+            </div>
+
+            <div id="budget" class="budget">
+                €300K
+            </div>
+
+        </div>
+
+        <div class="info-card">
+
+            <div class="info-label">
+                📅 СЕЗОН
+            </div>
+
+            <div id="season" class="info-value">
+                1
+            </div>
+
+        </div>
+
+        <div class="info-card">
+
+            <div class="info-label">
+                👥 СОСТАВ
+            </div>
+
+            <div id="squadCount" class="info-value">
+                16
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ПОИСК -->
+
+    <div class="market-panel">
+
+        <div class="tabs">
+
+            <button
+                id="tabMarket"
+                class="tab active"
+                onclick="changeTab('market')"
+            >
+                🔥 РЫНОК
+            </button>
+
+            <button
+                id="tabFree"
+                class="tab"
+                onclick="changeTab('free')"
+            >
+                🟢 СВОБОДНЫЕ АГЕНТЫ
+            </button>
+
+            <button
+                id="tabCheap"
+                class="tab"
+                onclick="changeTab('cheap')"
+            >
+                💸 ДЕШЁВЫЕ
+            </button>
+
+            <button
+                id="tabMy"
+                class="tab"
+                onclick="changeTab('my')"
+            >
+                👥 МОИ ИГРОКИ
+            </button>
+
+        </div>
+
+        <div class="market-controls">
+
+            <input
+                id="search"
+                placeholder="🔎 Поиск игрока..."
+                oninput="renderPlayers()"
+            >
+
+            <select
+                id="positionFilter"
+                onchange="renderPlayers()"
+            >
+                <option value="all">Все позиции</option>
+                <option value="ВР">Вратари</option>
+                <option value="ЦЗ">Защитники</option>
+                <option value="ПЗ">Правые защитники</option>
+                <option value="ЛЗ">Левые защитники</option>
+                <option value="ЦП">Полузащитники</option>
+                <option value="ЦАП">Атакующие полузащитники</option>
+                <option value="ПВ">Правые вингеры</option>
+                <option value="ЛВ">Левые вингеры</option>
+                <option value="НАП">Нападающие</option>
+            </select>
+
+            <select
+                id="sortFilter"
+                onchange="renderPlayers()"
+            >
+                <option value="rating">⭐ По рейтингу</option>
+                <option value="price">💰 По цене</option>
+                <option value="potential">📈 По потенциалу</option>
+                <option value="age">🎂 По возрасту</option>
+            </select>
+
+        </div>
+
+    </div>
+
+
+    <div class="section-title">
+
+        <h2 id="sectionTitle">
+            🔥 Игроки на рынке
+        </h2>
+
+        <span id="playerCount">
+            0 игроков
+        </span>
+
+    </div>
+
+
+    <div id="players" class="players"></div>
+
+</div>
+
+
+<!-- МОДАЛЬНОЕ ОКНО -->
+
+<div
+    id="modal"
+    class="modal hidden"
+    onclick="closeModalOutside(event)"
+>
+
+    <div
+        class="modal-box"
+        onclick="event.stopPropagation()"
+    >
+
+        <div class="modal-head">
+
+            <div id="modalAvatar" class="modal-avatar">
+                ⚽
+            </div>
+
+            <div>
+
+                <div id="modalName" class="modal-title">
+                    Игрок
+                </div>
+
+                <div id="modalSub" class="modal-sub">
+                    -
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div id="modalStats" class="modal-stats"></div>
+
+
+        <div class="offer-box">
+
+            <div class="offer-label">
+                💰 ВАШЕ ПРЕДЛОЖЕНИЕ
+            </div>
+
+            <div class="offer-controls">
+
+                <button onclick="changeOffer(-25000)">
+                    −
+                </button>
+
+                <input
+                    id="offerInput"
+                    type="number"
+                >
+
+                <button onclick="changeOffer(25000)">
+                    +
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="modal-actions">
+
+            <button onclick="closeModal()">
+                ЗАКРЫТЬ
+            </button>
+
+            <button
+                id="modalBuy"
+                class="buy-btn"
+                onclick="makeOffer()"
+            >
+                🤝 ПРЕДЛОЖИТЬ
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<div id="toast" class="toast"></div>
+
+
+<script>
+
+/* =====================================================
+   СОСТОЯНИЕ
+===================================================== */
+
+let slot = null;
+let club = "";
+let budget = 300000;
+let season = 1;
+let mySquad = [];
+let currentTab = "market";
+let selectedPlayer = null;
+
+
+/* =====================================================
+   КЛУБЫ
+===================================================== */
+
+const clubData = {
+
+    "Northbridge FC":{
+        logo:"🦅"
+    },
+
+    "Real Costa":{
+        logo:"🌴"
+    },
+
+    "SV Bergheim":{
+        logo:"🐺"
+    }
+
+};
+
+
+/* =====================================================
+   ИГРОКИ РЫНКА
+===================================================== */
+
+const marketPlayers = [
+
+{
+    name:"Marco Silva",
+    pos:"ЦАП",
+    rating:69,
+    age:22,
+    potential:78,
+    price:280000,
+    emoji:"🇵🇹"
+},
+
+{
+    name:"Rafael Romero",
+    pos:"НАП",
+    rating:70,
+    age:23,
+    potential:81,
+    price:320000,
+    emoji:"🇪🇸"
+},
+
+{
+    name:"Adrian Costa",
+    pos:"ЦП",
+    rating:67,
+    age:21,
+    potential:79,
+    price:230000,
+    emoji:"🇪🇸"
+},
+
+{
+    name:"Javier Luna",
+    pos:"ЛВ",
+    rating:68,
+    age:22,
+    potential:80,
+    price:250000,
+    emoji:"🇪🇸"
+},
+
+{
+    name:"Carlos Vega",
+    pos:"ЦЗ",
+    rating:63,
+    age:24,
+    potential:70,
+    price:150000,
+    emoji:"🇪🇸"
+},
+
+{
+    name:"Diego Torres",
+    pos:"ЦЗ",
+    rating:65,
+    age:23,
+    potential:74,
+    price:190000,
+    emoji:"🇪🇸"
+},
+
+{
+    name:"Luka Weiss",
+    pos:"ЦП",
+    rating:61,
+    age:20,
+    potential:76,
+    price:125000,
+    emoji:"🇩🇪"
+},
+
+{
+    name:"Felix Kramer",
+    pos:"ПЗ",
+    rating:60,
+    age:21,
+    potential:73,
+    price:100000,
+    emoji:"🇩🇪"
+},
+
+{
+    name:"Noah Bennett",
+    pos:"ЛЗ",
+    rating:62,
+    age:19,
+    potential:79,
+    price:135000,
+    emoji:"🏴"
+},
+
+{
+    name:"Evan Walker",
+    pos:"ПВ",
+    rating:64,
+    age:20,
+    potential:78,
+    price:175000,
+    emoji:"🏴"
+},
+
+{
+    name:"Lucas Martin",
+    pos:"ВР",
+    rating:59,
+    age:21,
+    potential:72,
+    price:85000,
+    emoji:"🇫🇷"
+},
+
+{
+    name:"Theo Bernard",
+    pos:"НАП",
+    rating:62,
+    age:19,
+    potential:80,
+    price:145000,
+    emoji:"🇫🇷"
+},
+
+{
+    name:"Milan Novak",
+    pos:"ЦАП",
+    rating:66,
+    age:20,
+    potential:82,
+    price:210000,
+    emoji:"🇨🇿"
+},
+
+{
+    name:"Jonas Berg",
+    pos:"ЦЗ",
+    rating:58,
+    age:18,
+    potential:76,
+    price:70000,
+    emoji:"🇩🇪"
+},
+
+{
+    name:"Leo Romano",
+    pos:"ЛВ",
+    rating:63,
+    age:19,
+    potential:77,
+    price:130000,
+    emoji:"🇮🇹"
+},
+
+{
+    name:"Nico Rossi",
+    pos:"ПВ",
+    rating:65,
+    age:22,
+    potential:75,
+    price:185000,
+    emoji:"🇮🇹"
+},
+
+{
+    name:"Daniel Moore",
+    pos:"ЦП",
+    rating:60,
+    age:18,
+    potential:78,
+    price:90000,
+    emoji:"🏴"
+},
+
+{
+    name:"Samuel King",
+    pos:"ВР",
+    rating:57,
+    age:19,
+    potential:75,
+    price:65000,
+    emoji:"🏴"
+},
+
+{
+    name:"Mateo Cruz",
+    pos:"ЦАП",
+    rating:64,
+    age:21,
+    potential:77,
+    price:160000,
+    emoji:"🇪🇸"
+},
+
+{
+    name:"André Moreira",
+    pos:"ЦП",
+    rating:68,
+    age:24,
+    potential:73,
+    price:220000,
+    emoji:"🇵🇹"
+}
+
+];
+
+
+/* =====================================================
+   СВОБОДНЫЕ АГЕНТЫ
+===================================================== */
+
+const freeAgents = [
+
+{
+    name:"Alex Morgan",
+    pos:"ЦП",
+    rating:58,
+    age:24,
+    potential:65,
+    price:0,
+    emoji:"🏴"
+},
+
+{
+    name:"Tom Evans",
+    pos:"ЦЗ",
+    rating:56,
+    age:22,
+    potential:67,
+    price:0,
+    emoji:"🏴"
+},
+
+{
+    name:"Sam Green",
+    pos:"ЛВ",
+    rating:59,
+    age:20,
+    potential:72,
+    price:0,
+    emoji:"🏴"
+},
+
+{
+    name:"Max Bauer",
+    pos:"ВР",
+    rating:55,
+    age:23,
+    potential:64,
+    price:0,
+    emoji:"🇩🇪"
+},
+
+{
+    name:"Leo Santos",
+    pos:"НАП",
+    rating:61,
+    age:21,
+    potential:76,
+    price:0,
+    emoji:"🇧🇷"
+}
+
+];
+
+
+/* =====================================================
+   КЛЮЧИ
+===================================================== */
+
+function budgetKey(){
+    return "footballJourneyBudget_"+slot;
+}
+
+function squadKey(){
+    return "footballJourneySquad_"+slot;
+}
+
+function clubKey(){
+    return "footballJourneyClub_"+slot;
+}
+
+function seasonKey(){
+    return "footballJourneySeason_"+slot;
+}
+
+
+/* =====================================================
+   ЗАГРУЗКА
+===================================================== */
+
+function loadCareer(){
+
+    const params =
+        new URLSearchParams(
+            window.location.search
+        );
+
+    slot =
+        Number(
+            params.get("slot") ||
+            localStorage.getItem(
+                "footballJourneyCurrentSlot"
+            )
+        );
+
+    if(!slot || slot<1 || slot>4){
+
+        alert("Сохранение карьеры не найдено.");
+
+        window.location.href="index.html";
+
+        return;
+    }
+
+    club =
+        localStorage.getItem(
+            clubKey()
+        ) ||
+        "Northbridge FC";
+
+    budget =
+        Number(
+            localStorage.getItem(
+                budgetKey()
+            )
+        ) || 300000;
+
+    season =
+        Number(
+            localStorage.getItem(
+                seasonKey()
+            )
+        ) || 1;
+
+    try{
+
+        mySquad =
+            JSON.parse(
+                localStorage.getItem(
+                    squadKey()
+                )
+            ) || [];
+
+    }catch(e){
+
+        mySquad=[];
+
+    }
+
+    updateHeader();
+    renderPlayers();
+}
+
+
+/* =====================================================
+   СОХРАНЕНИЕ
+===================================================== */
+
+function saveCareer(){
+
+    localStorage.setItem(
+        budgetKey(),
+        String(budget)
+    );
+
+    localStorage.setItem(
+        squadKey(),
+        JSON.stringify(mySquad)
+    );
+
+    localStorage.setItem(
+        clubKey(),
+        club
+    );
+
+    localStorage.setItem(
+        seasonKey(),
+        String(season)
+    );
+
+    localStorage.setItem(
+        "footballJourneyCurrentSlot",
+        String(slot)
+    );
+
+    localStorage.setItem(
+        "footballJourneyCurrentClub",
+        club
+    );
+
+}
+
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+function updateHeader(){
+
+    const data =
+        clubData[club] ||
+        {logo:"⚽"};
+
+    document.getElementById("clubLogo")
+        .textContent=data.logo;
+
+    document.getElementById("clubName")
+        .textContent=club;
+
+    document.getElementById("budget")
+        .textContent="€"+formatMoney(budget);
+
+    document.getElementById("season")
+        .textContent=season;
+
+    document.getElementById("squadCount")
+        .textContent=mySquad.length;
+
+}
+
+
+/* =====================================================
+   ВКЛАДКИ
+===================================================== */
+
+function changeTab(tab){
+
+    currentTab=tab;
+
+    document
+        .querySelectorAll(".tab")
+        .forEach(x=>{
+            x.classList.remove("active");
+        });
+
+    if(tab==="market"){
+        document.getElementById("tabMarket")
+            .classList.add("active");
+    }
+
+    if(tab==="free"){
+        document.getElementById("tabFree")
+            .classList.add("active");
+    }
+
+    if(tab==="cheap"){
+        document.getElementById("tabCheap")
+            .classList.add("active");
+    }
+
+    if(tab==="my"){
+        document.getElementById("tabMy")
+            .classList.add("active");
+    }
+
+    document.getElementById("search").value="";
+    document.getElementById("positionFilter").value="all";
+
+    renderPlayers();
+}
+
+
+/* =====================================================
+   РЕНДЕР
+===================================================== */
+
+function renderPlayers(){
+
+    const container =
+        document.getElementById("players");
+
+    const search =
+        document.getElementById("search")
+        .value
+        .toLowerCase();
+
+    const position =
+        document.getElementById("positionFilter")
+        .value;
+
+    const sort =
+        document.getElementById("sortFilter")
+        .value;
+
+
+    if(currentTab==="my"){
+
+        renderMyPlayers();
+
+        return;
+    }
+
+
+    let list =
+        currentTab==="free"
+        ? freeAgents.map(p=>({...p}))
+        : marketPlayers.map(p=>({...p}));
+
+
+    if(currentTab==="cheap"){
+
+        list =
+            marketPlayers
+            .filter(p=>p.price<=150000)
+            .map(p=>({...p}));
+    }
+
+
+    list=list.filter(player=>{
+
+        const matchesName =
+            player.name
+            .toLowerCase()
+            .includes(search);
+
+        const matchesPosition =
+            position==="all" ||
+            player.pos===position;
+
+        return matchesName &&
+               matchesPosition;
+
+    });
+
+
+    list.sort((a,b)=>{
+
+        if(sort==="rating")
+            return b.rating-a.rating;
+
+        if(sort==="price")
+            return a.price-b.price;
+
+        if(sort==="potential")
+            return b.potential-a.potential;
+
+        if(sort==="age")
+            return a.age-b.age;
+
+    });
+
+
+    document.getElementById("playerCount")
+        .textContent=list.length+" игроков";
+
+
+    document.getElementById("sectionTitle")
+        .textContent =
+            currentTab==="free"
+            ? "🟢 Свободные агенты"
+            : currentTab==="cheap"
+            ? "💸 Доступные игроки"
+            : "🔥 Игроки на рынке";
+
+
+    container.innerHTML="";
+
+
+    if(!list.length){
+
+        container.innerHTML=`
+            <div class="empty">
+                😔 Игроков не найдено
+            </div>
+        `;
+
+        return;
+    }
+
+
+    list.forEach(player=>{
+
+        const already =
+            mySquad.some(
+                p=>p.name===player.name
+            );
+
+        container.innerHTML+=`
+
+        <div class="player-card">
+
+            <div class="player-head">
+
+                <div class="player-avatar">
+                    ${player.emoji}
+                </div>
+
+                <div>
+
+                    <div class="player-name">
+                        ${player.name}
+                    </div>
+
+                    <div class="player-pos">
+                        ${player.pos} • ${player.age} лет
+                    </div>
+
+                </div>
+
+                <div class="rating">
+                    ${player.rating}
+                </div>
+
+            </div>
+
+
+            <div class="player-info">
+
+                <div class="stat">
+                    <small>ОВР</small>
+                    <strong>${player.rating}</strong>
+                </div>
+
+                <div class="stat">
+                    <small>ПОТЕНЦИАЛ</small>
+                    <strong>${player.potential}</strong>
+                </div>
+
+                <div class="stat">
+                    <small>ВОЗРАСТ</small>
+                    <strong>${player.age}</strong>
+                </div>
+
+            </div>
+
+
+            <div class="price">
+
+                <span>РЫНОЧНАЯ ЦЕНА</span>
+
+                <strong>
+                    ${
+                        player.price===0
+                        ? "БЕСПЛАТНО"
+                        : "€"+formatMoney(player.price)
+                    }
+                </strong>
+
+            </div>
+
+
+            <div class="player-buttons">
+
+                <button
+                    class="details-btn"
+                    onclick='openPlayer(${JSON.stringify(player)})'
+                >
+                    👁️ ПОДРОБНЕЕ
+                </button>
+
+                <button
+                    class="buy-btn"
+                    ${already ? "disabled" : ""}
+                    onclick='openPlayer(${JSON.stringify(player)})'
+                >
+                    ${
+                        already
+                        ? "✓ В СОСТАВЕ"
+                        : "🤝 КУПИТЬ"
+                    }
+                </button>
+
+            </div>
+
+        </div>
+
+        `;
+
+    });
+
+}
+
+
+/* =====================================================
+   МОИ ИГРОКИ
+===================================================== */
+
+function renderMyPlayers(){
+
+    const container =
+        document.getElementById("players");
+
+    document.getElementById("sectionTitle")
+        .textContent="👥 Мой состав";
+
+    document.getElementById("playerCount")
+        .textContent=mySquad.length+" игроков";
+
+
+    if(!mySquad.length){
+
+        container.innerHTML=`
+            <div class="empty">
+                В составе пока нет игроков.
+            </div>
+        `;
+
+        return;
+    }
+
+
+    container.innerHTML="";
+
+
+    mySquad.forEach((player,index)=>{
+
+        container.innerHTML+=`
+
+        <div class="player-card">
+
+            <div class="my-player">
+
+                <div class="player-avatar">
+                    ⚽
+                </div>
+
+                <div class="my-info">
+
+                    <div class="my-name">
+                        ${player.name}
+                    </div>
+
+                    <div class="my-meta">
+                        ${player.pos}
+                        •
+                        OVR ${player.rating}
+                        •
+                        €${formatMoney(player.price||0)}
+                    </div>
+
+                </div>
+
+                <button
+                    class="sell-btn"
+                    onclick="sellPlayer(${index})"
+                >
+                    📤 ПРОДАТЬ
+                </button>
+
+            </div>
+
+        </div>
+
+        `;
+
+    });
+
+}
+
+
+/* =====================================================
+   ИГРОК
+===================================================== */
+
+function openPlayer(player){
+
+    selectedPlayer=player;
+
+    document.getElementById("modal")
+        .classList.remove("hidden");
+
+    document.getElementById("modalAvatar")
+        .textContent=player.emoji;
+
+    document.getElementById("modalName")
+        .textContent=player.name;
+
+    document.getElementById("modalSub")
+        .textContent=
+            player.pos+
+            " • "+
+            player.age+
+            " лет";
+
+
+    document.getElementById("modalStats")
+        .innerHTML=`
+
+        <div class="modal-stat">
+            <span>РЕЙТИНГ</span>
+            <strong>${player.rating}</strong>
+        </div>
+
+        <div class="modal-stat">
+            <span>ПОТЕНЦИАЛ</span>
+            <strong>${player.potential}</strong>
+        </div>
+
+        <div class="modal-stat">
+            <span>ВОЗРАСТ</span>
+            <strong>${player.age}</strong>
+        </div>
+
+        <div class="modal-stat">
+            <span>ЦЕНА</span>
+            <strong>
+                ${
+                    player.price===0
+                    ? "Бесплатно"
+                    : "€"+formatMoney(player.price)
+                }
+            </strong>
+        </div>
+
+        `;
+
+
+    const input =
+        document.getElementById("offerInput");
+
+
+    let defaultOffer =
+        player.price===0
+        ? 0
+        : player.price;
+
+
+    input.value=defaultOffer;
+
+
+    document.getElementById("modalBuy")
+        .textContent =
+            player.price===0
+            ? "🟢 ПОДПИСАТЬ"
+            : "🤝 ПРЕДЛОЖИТЬ";
+
+}
+
+
+/* =====================================================
+   ПРЕДЛОЖЕНИЕ
+===================================================== */
+
+function makeOffer(){
+
+    if(!selectedPlayer){
+        return;
+    }
+
+
+    const already =
+        mySquad.some(
+            p=>p.name===selectedPlayer.name
+        );
+
+
+    if(already){
+
+        showToast("Этот игрок уже в твоём составе.");
+
+        closeModal();
+
+        return;
+    }
+
+
+    const offer =
+        Number(
+            document.getElementById("offerInput")
+            .value
+        );
+
+
+    if(selectedPlayer.price>0){
+
+        if(offer<=0){
+
+            showToast("Введите сумму предложения.");
+
+            return;
+        }
+
+        if(offer>budget){
+
+            showToast("Недостаточно денег.");
+
+            return;
+        }
+
+
+        /*
+           Простая система переговоров.
+           Чем ближе предложение к цене,
+           тем выше шанс согласия.
+        */
+
+        const ratio =
+            offer/
+            selectedPlayer.price;
+
+        const chance =
+            Math.min(
+                95,
+                Math.max(
+                    20,
+                    Math.round(ratio*100)
+                )
+            );
+
+
+        const roll =
+            Math.random()*100;
+
+
+        if(
+            roll>chance &&
+            offer<selectedPlayer.price
+        ){
+
+            showToast(
+                "❌ Клуб отклонил предложение."
+            );
+
+            return;
+        }
+
+
+        budget-=offer;
+
+    }
+
+
+    const newPlayer={
+        name:selectedPlayer.name,
+        pos:selectedPlayer.pos,
+        rating:selectedPlayer.rating,
+        age:selectedPlayer.age,
+        potential:selectedPlayer.potential,
+        price:
+            selectedPlayer.price ||
+            0
+    };
+
+
+    mySquad.push(newPlayer);
+
+    saveCareer();
+
+    updateHeader();
+
+    closeModal();
+
+    renderPlayers();
+
+    showToast(
+        "✅ "+selectedPlayer.name+
+        " теперь игрок твоего клуба!"
+    );
+
+}
+
+
+/* =====================================================
+   ИЗМЕНЕНИЕ СУММЫ
+===================================================== */
+
+function changeOffer(amount){
+
+    const input =
+        document.getElementById("offerInput");
+
+    let value =
+        Number(input.value)||0;
+
+    value+=amount;
+
+    if(value<0)
+        value=0;
+
+    input.value=value;
+
+}
+
+
+/* =====================================================
+   ПРОДАЖА
+===================================================== */
+
+function sellPlayer(index){
+
+    const player =
+        mySquad[index];
+
+    if(!player){
+        return;
+    }
+
+
+    const basePrice =
+        Number(player.price)||50000;
+
+
+    const offer =
+        Math.round(
+            basePrice*
+            (0.85+
+            Math.random()*.5)
+        );
+
+
+    const accepted =
+        confirm(
+            "📨 ПРЕДЛОЖЕНИЕ ОТ КЛУБА\n\n"+
+            player.name+
+            "\n\n"+
+            "Предлагают: €"+
+            formatMoney(offer)+
+            "\n\n"+
+            "Принять предложение?"
+        );
+
+
+    if(!accepted){
+        return;
+    }
+
+
+    budget+=offer;
+
+    mySquad.splice(index,1);
+
+    saveCareer();
+
+    updateHeader();
+
+    renderPlayers();
+
+    showToast(
+        "💰 Продажа завершена: +€"+
+        formatMoney(offer)
+    );
+
+}
+
+
+/* =====================================================
+   ЗАКРЫТИЕ
+===================================================== */
+
+function closeModal(){
+
+    document.getElementById("modal")
+        .classList.add("hidden");
+
+    selectedPlayer=null;
+
+}
+
+
+function closeModalOutside(event){
+
+    if(
+        event.target.id==="modal"
+    ){
+        closeModal();
+    }
+
+}
+
+
+/* =====================================================
+   НАЗАД
+===================================================== */
+
+function backToCareer(){
+
+    saveCareer();
+
+    window.location.href=
+        "index.html?slot="+
+        encodeURIComponent(slot)+
+        "&returnToCareer=1";
+
+}
+
+
+/* =====================================================
+   УВЕДОМЛЕНИЕ
+===================================================== */
+
+function showToast(text){
+
+    const toast =
+        document.getElementById("toast");
+
+    toast.textContent=text;
+
+    toast.classList.add("show");
+
+    setTimeout(()=>{
+        toast.classList.remove("show");
+    },2500);
+
+}
+
+
+/* =====================================================
+   ДЕНЬГИ
+===================================================== */
+
+function formatMoney(value){
+
+    return Number(value)
+        .toLocaleString("ru-RU");
+
+}
+
+
+/* =====================================================
+   START
+===================================================== */
+
+loadCareer();
+
+</script>
+
+</body>
+</html>
